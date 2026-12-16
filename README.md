@@ -76,7 +76,7 @@ The instruction pointer (*RIP*) points to the memory address of the next instruc
 
 #### Registers (General-Purpose)
 
-![Registers output](docs/screenshots/register_1.png)
+![Registers output](docs/screenshots/register1.png)
 
 #### Registers (RIP & Flags)
 
