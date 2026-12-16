@@ -80,7 +80,7 @@ The instruction pointer (*RIP*) points to the memory address of the next instruc
 
 #### Registers (RIP & Flags)
 
-![Flags and RIP output](docs/screenshots/registers_2.png)
+![Flags and RIP output](docs/screenshots/register2.png)
 
 #### Memory (.bss variables)
 
