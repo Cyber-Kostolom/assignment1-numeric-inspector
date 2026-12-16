@@ -38,6 +38,7 @@ section .text
 main:
     mov rbp, rsp
     
+    ; load values into registers and save copies to bss
     movzx rax, byte [byte_value]
     mov   [copied_byte], rax
 
@@ -56,28 +57,33 @@ main:
     mov   rbx, qword [second_number]
     mov   [copied_second], rbx
 
+    ; rbx stays 8 here, reusing it for the math below
+
+    ; 125 + 8 = 133
     mov   rax, qword [first_number]
-    add   rax, qword [second_number]
+    add   rax, rbx
     mov   [add_result], rax
 
+    ; 125 - 8 = 117
     mov   rax, qword [first_number]
-    sub   rax, qword [second_number]
+    sub   rax, rbx
     mov   [sub_result], rax
 
+    ; 125 * 8 = 1000
     mov   rax, qword [first_number]
-    mov   rbx, qword [second_number]
     imul  rax, rbx
     mov   [imul_result], rax
 
+    ; 125 / 8 -> rax = 15 (quotient), rdx = 5 (remainder); zero rdx first
     mov   rax, qword [first_number]
     xor   rdx, rdx
-    mov   rbx, qword [second_number]
     div   rbx
     mov   [div_quotient], rax
     mov   [div_remainder], rdx
 
+    ; -37 + 8 = -29
     mov   rax, qword [signed_number]
-    add   rax, qword [second_number]
+    add   rax, rbx
     mov   [signed_add_res], rax
 
     xor   rax, rax
